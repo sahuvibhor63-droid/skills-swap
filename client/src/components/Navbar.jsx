@@ -27,19 +27,38 @@ const Navbar = () => {
           {isAuthenticated ? (
             <>
               <span className="user-pill">Hi, {user?.name || "Learner"}</span>
-              <NavLink to="/dashboard" className="nav-btn">
+              <NavLink
+                to="/dashboard"
+                className={({ isActive }) =>
+                  `nav-btn ${isActive ? "nav-btn-active" : ""}`
+                }
+              >
                 Dashboard
               </NavLink>
-              <button type="button" onClick={handleLogout} className="nav-btn nav-btn-ghost">
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="nav-btn nav-btn-ghost"
+              >
                 Logout
               </button>
             </>
           ) : (
             <>
-              <NavLink to="/login" className="nav-btn">
+              <NavLink
+                to="/login"
+                className={({ isActive }) =>
+                  `nav-btn ${isActive ? "nav-btn-active" : ""}`
+                }
+              >
                 Login
               </NavLink>
-              <NavLink to="/signup" className="nav-btn nav-btn-solid">
+              <NavLink
+                to="/signup"
+                className={({ isActive }) =>
+                  `nav-btn nav-btn-solid ${isActive ? "nav-btn-active" : ""}`
+                }
+              >
                 Signup
               </NavLink>
             </>

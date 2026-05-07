@@ -62,9 +62,16 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: "Poppins", sans-serif;
-  background: radial-gradient(circle at top left, var(--bg-glow) 0%, var(--bg) 45%, var(--bg-accent) 100%);
+  background: radial-gradient(
+    circle at top left,
+    var(--bg-glow) 0%,
+    var(--bg) 45%,
+    var(--bg-accent) 100%
+  );
   color: var(--text);
-  transition: background 0.25s ease, color 0.25s ease;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
 }
 
 a {
@@ -120,6 +127,18 @@ a {
 
 .nav-links .active {
   border-color: var(--border);
+}
+
+.nav-btn-active {
+  background: var(--secondary);
+  border-color: var(--border);
+  color: var(--secondary-text);
+  box-shadow: 0 8px 18px rgba(53, 71, 153, 0.12);
+}
+
+.nav-btn-solid.nav-btn-active {
+  background: var(--primary-dark);
+  color: #fff;
 }
 
 .theme-toggle {
@@ -179,7 +198,14 @@ a {
 
 .landing {
   display: grid;
+  gap: 1.25rem;
+}
+
+.hero-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
   gap: 1rem;
+  align-items: stretch;
 }
 
 .hero-card {
@@ -195,6 +221,101 @@ a {
   font-size: clamp(1.7rem, 3vw, 2.5rem);
 }
 
+.hero-copy-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-copy-panel::after {
+  content: "";
+  position: absolute;
+  inset: auto -4rem -4rem auto;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--primary) 30%, transparent) 0%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.hero-actions {
+  margin-bottom: 0.85rem;
+}
+
+.hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.hero-points span {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  font-size: 0.82rem;
+}
+
+.hero-aside {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.highlight-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.highlight-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: start;
+  padding: 0.85rem;
+  border-radius: 16px;
+  background: var(--surface-hover);
+  border: 1px solid var(--border);
+}
+
+.highlight-item strong {
+  font-size: 1.2rem;
+  color: var(--primary-dark);
+}
+
+.highlight-item h3,
+.feature-card h3,
+.step-card h3 {
+  margin: 0 0 0.35rem;
+}
+
+.highlight-item p,
+.feature-card p,
+.step-card p,
+.section-copy {
+  margin: 0;
+  color: var(--muted);
+}
+
+.content-section {
+  display: grid;
+  gap: 1rem;
+}
+
+.section-head {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.section-head h2,
+.cta-card h2 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+}
+
 .hero-copy {
   margin: 0 0 1.25rem;
   max-width: 650px;
@@ -207,9 +328,51 @@ a {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
+.feature-grid-strong {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
 .feature-grid .card h3 {
   margin-top: 0.2rem;
   margin-bottom: 0.5rem;
+}
+
+.steps-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.step-card {
+  position: relative;
+}
+
+.step-index {
+  display: inline-flex;
+  width: fit-content;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--secondary-text);
+  padding: 0.3rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.cta-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.35rem 1.4rem;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, var(--card) 0%, var(--surface-soft) 100%);
+  box-shadow: var(--shadow);
+}
+
+.cta-actions {
+  flex-shrink: 0;
 }
 
 .muted {
@@ -464,7 +627,9 @@ textarea:focus {
   background: var(--surface-hover);
   display: grid;
   gap: 0.7rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .user-card:hover {
@@ -709,6 +874,13 @@ textarea:focus {
 
   .users-card-full {
     grid-column: span 1;
+  }
+
+  .hero-shell,
+  .cta-card {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: stretch;
   }
 }
 

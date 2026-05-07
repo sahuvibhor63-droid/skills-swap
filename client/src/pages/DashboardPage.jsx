@@ -112,14 +112,18 @@ const DashboardPage = () => {
 
       setUsers((prevUsers) =>
         prevUsers.map((person) =>
-          person._id === selectedUser._id ? { ...person, isConnected: true } : person
-        )
+          person._id === selectedUser._id
+            ? { ...person, isConnected: true }
+            : person,
+        ),
       );
 
       setMatches((prevMatches) =>
         prevMatches.map((person) =>
-          person._id === selectedUser._id ? { ...person, isConnected: true } : person
-        )
+          person._id === selectedUser._id
+            ? { ...person, isConnected: true }
+            : person,
+        ),
       );
     } catch (err) {
       setError(err.response?.data?.message || "Could not connect right now.");
@@ -137,8 +141,11 @@ const DashboardPage = () => {
     const result = [...matches]
       .filter((person) => {
         const searchable = `${person.name} ${person.bio} ${(person.skillsOffered || []).join(" ")} ${(person.skillsWanted || []).join(" ")}`;
-        const matchesQuery = !query || normalizeText(searchable).includes(query);
-        const matchesConnectedFilter = showConnectedOnly ? person.isConnected : true;
+        const matchesQuery =
+          !query || normalizeText(searchable).includes(query);
+        const matchesConnectedFilter = showConnectedOnly
+          ? person.isConnected
+          : true;
         return matchesQuery && matchesConnectedFilter;
       })
       .sort((a, b) => {
@@ -159,8 +166,11 @@ const DashboardPage = () => {
     const result = [...users]
       .filter((person) => {
         const searchable = `${person.name} ${person.bio} ${(person.skillsOffered || []).join(" ")} ${(person.skillsWanted || []).join(" ")}`;
-        const matchesQuery = !query || normalizeText(searchable).includes(query);
-        const matchesConnectedFilter = showConnectedOnly ? person.isConnected : true;
+        const matchesQuery =
+          !query || normalizeText(searchable).includes(query);
+        const matchesConnectedFilter = showConnectedOnly
+          ? person.isConnected
+          : true;
         return matchesQuery && matchesConnectedFilter;
       })
       .sort((a, b) => {
@@ -194,7 +204,9 @@ const DashboardPage = () => {
       <div className="dashboard-grid">
         <article className="card profile-card">
           <h2>Your Profile</h2>
-          <p className="muted">Update your details to attract better skill matches.</p>
+          <p className="muted">
+            Update your details to attract better skill matches.
+          </p>
 
           <form onSubmit={handleProfileSave} className="form-grid">
             <label htmlFor="name">Name</label>
@@ -215,7 +227,9 @@ const DashboardPage = () => {
               onChange={handleProfileChange}
             />
 
-            <label htmlFor="skillsOffered">Skills Offered (comma separated)</label>
+            <label htmlFor="skillsOffered">
+              Skills Offered (comma separated)
+            </label>
             <input
               id="skillsOffered"
               name="skillsOffered"
@@ -224,7 +238,9 @@ const DashboardPage = () => {
               placeholder="JavaScript, Photography"
             />
 
-            <label htmlFor="skillsWanted">Skills Wanted (comma separated)</label>
+            <label htmlFor="skillsWanted">
+              Skills Wanted (comma separated)
+            </label>
             <input
               id="skillsWanted"
               name="skillsWanted"
@@ -241,7 +257,9 @@ const DashboardPage = () => {
 
         <article className="card users-card">
           <h2>Smart Controls</h2>
-          <p className="muted">Filter people quickly and focus on the best connections.</p>
+          <p className="muted">
+            Filter people quickly and focus on the best connections.
+          </p>
 
           <div className="dashboard-tools">
             <input
@@ -255,11 +273,16 @@ const DashboardPage = () => {
                 <input
                   type="checkbox"
                   checked={showConnectedOnly}
-                  onChange={(event) => setShowConnectedOnly(event.target.checked)}
+                  onChange={(event) =>
+                    setShowConnectedOnly(event.target.checked)
+                  }
                 />
                 Show connected only
               </label>
-              <select value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
+              <select
+                value={sortBy}
+                onChange={(event) => setSortBy(event.target.value)}
+              >
                 <option value="relevance">Sort: Relevance</option>
                 <option value="rating">Sort: Highest rating</option>
                 <option value="newest">Sort: Newest users</option>
@@ -283,7 +306,7 @@ const DashboardPage = () => {
           </div>
         </article>
 
-        <article className="card users-card">
+        <article className="card users-card users-card-full">
           <div className="row-head">
             <h2>Recommended Matches</h2>
           </div>
@@ -310,7 +333,11 @@ const DashboardPage = () => {
         <article className="card users-card users-card-full">
           <div className="row-head">
             <h2>Discover People</h2>
-            <button className="btn btn-secondary" onClick={loadDashboard} type="button">
+            <button
+              className="btn btn-secondary"
+              onClick={loadDashboard}
+              type="button"
+            >
               Refresh
             </button>
           </div>
@@ -318,7 +345,9 @@ const DashboardPage = () => {
           {usersView.length === 0 ? (
             <div className="empty-state">
               <h3>No users found</h3>
-              <p>Invite your classmates to join SkillSwap and start connecting.</p>
+              <p>
+                Invite your classmates to join SkillSwap and start connecting.
+              </p>
             </div>
           ) : (
             <div className="users-grid">
